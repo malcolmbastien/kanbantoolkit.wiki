@@ -109,7 +109,7 @@ A Worker reads bindings rather than variables it can invent. `wrangler.jsonc` de
 Without `DB` the API answers `503` and says the database is not configured, and no sign-in surface is
 drawn: that is the state the project's own deployment is in, where the Worker serves the site and the
 demo and nothing else. Uncommenting it makes the deployment an instance — read
-[Passwords on Workers](Runtimes#passwords-on-workers-cost-more-cpu-than-the-free-plan-gives)
+[Passwords on Workers](https://github.com/malcolmbastien/kanbantoolkit/blob/main/docs/server-runtime.md#passwords-on-workers-cost-more-cpu-than-the-free-plan-gives)
 first, because the free plan's CPU budget cannot cover a password check. Without `WORKSPACE_CHANNEL`,
 clients poll — nothing else changes.
 

@@ -123,7 +123,7 @@ before choosing it:
 - **One file serves one instance.** Do not run two containers against the same file on a shared
   volume. SQLite's locking is not a network protocol; the failure is corruption, not slowness.
 - **Scaling out means Postgres**, not a second container. There is no multi-instance mode today: this
-  application is built for one deployment per team, and [Architecture](Architecture) says why
+  application is built for one deployment per team, and [architecture.md](https://github.com/malcolmbastien/kanbantoolkit/blob/main/docs/architecture.md) says why
   that is a design decision rather than a gap.
 
 A single instance serves a team comfortably — the queries are small and the work is one board's
