@@ -5,6 +5,7 @@
 **Using the application**
 - [Using](Using)
 - [Board-types](Board-types)
+- [Reading-a-board](Reading-a-board)
 - [Warnings](Warnings)
 
 **Install and run it**

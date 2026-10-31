@@ -141,4 +141,5 @@ and the portfolio asks which objective it serves. No level keeps its own version
 ## Related
 
 - [Using the application](Using) — the board, a card, an initiative and the views.
+- [Reading a board](Reading-a-board) — the drawer, columns, pips, rollups, multiple flows and the boundary.
 - [Lean metrics](https://github.com/malcolmbastien/kanbantoolkit/blob/main/docs/metrics.md) — the Flow view, which is a team board's own reading.
