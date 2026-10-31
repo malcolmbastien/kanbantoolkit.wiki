@@ -14,6 +14,8 @@ pages.**
 | | |
 | --- | --- |
 | **[Using](Using)** | The board, a card, an initiative, the views, and keeping a copy. |
+| **[Board-types](Board-types)** | Team, programme and portfolio boards, and what each one is for. |
+| **[Warnings](Warnings)** | Every warning on a card or an initiative, what raised it, and how it clears. |
 
 ## Install and run it
 

@@ -6,7 +6,7 @@ nothing here needs a server.
 
 ## The workspace
 
-The **Kanban Toolkit** button at the top left returns to **Boards**: every board in the organisation,
+The **Kanban Toolkit** button at the top left returns to **Workspace Home**: every board in the organisation,
 grouped by flight level (team, programme, portfolio), with a band filter and a search. **New board**
 makes one.
 
@@ -19,19 +19,35 @@ by title.
 
 ## A board
 
+Every board is a **team**, **programme** or **portfolio** board; [Board types](Board-types) explains
+what each level is for and when to choose it.
+
 Every board has four fixed stages: **Backlog**, **Not Started**, **In Progress** and **Done**. The
 stage belongs to the column, so a card's status is never a word somebody chose; the shape inside a
 stage is the team's. **Edit board** splits a column into cells, renames them, adds a lane, or removes
-one — a split cell is still in its stage, the work simply reads more precisely.
+one — a split cell is still in its stage, the work simply reads more precisely. A lane is removed
+only while it is **empty**: deleting a column never moves a card, and a split whose remaining cell
+holds cards is left as it is rather than folded over them.
 
-A team board carries two workflows. The **cards** workflow is the team's own flow; the
-**initiatives** workflow is where the same work is read as outcomes. A programme or portfolio board
-aggregates other boards and shows the wider view instead of a cards workflow of its own.
+A **portfolio** board has no **Edit board**: its shape is its objectives, made in the strategy map,
+and the sections beneath them are the organisation's standard reading rather than a team's to rework.
+
+A board carries **flows**, each a set of those four columns. It has exactly one **initiatives** flow —
+where the same work is read as outcomes — and **one or more cards flows**: the team's own. Each cards
+flow is a band of its own, stacked the way the initiatives flow is, with its own name, its own
+columns and its own count. Two Backlogs are then two different answers, so every band says which
+flow it is, and a card belongs to exactly one of them.
+
+In **Edit board** a cards flow can be added (**Add a cards flow**), renamed, moved up or down, and
+removed — but only while it is empty and another cards flow remains, so a board never drops to none
+and work is never thrown away with a column set. A programme or portfolio board aggregates other
+boards and has no cards flow of its own.
 
 A card is made in a lane's footer (**Add card to …**) or from **Card** in the toolbar. Drag it to
-another cell to move it. A column can carry a **WIP limit**; **Settings** decides what a limit does —
-tint the column (**visualize**), hold the move until a reason is given (**justify**), or refuse it
-(**block**).
+another cell to move it — including into another cards flow, where the target flow's WIP limit
+applies. A column can carry a **WIP limit**; **Settings** decides what a limit does — tint the column
+(**visualize**), hold the move until a reason is given (**justify**), or refuse it (**block**) — and
+that policy covers every cards flow on the board.
 
 The keyboard is a full way in, not a fallback: focus a card and press
 <kbd>Shift</kbd>+<kbd>F10</kbd> for its menu — **Move to lane**, **Move earlier**, **Move later**,
@@ -49,6 +65,9 @@ The checklist holds the card's sub-tasks. A card can wait on another: the waitin
 the two ends, so it clears when the blocker reaches Done — there is nothing to update by hand.
 **Mark blocked** records a reason when the work is stopped for something that is not another card.
 
+Every badge a card, initiative or objective can carry is catalogued in [Warnings and signals](Warnings),
+with what raises it and what clears it.
+
 ## Initiatives
 
 An initiative is the unit the wider organisation reads. It has no estimate and no status field: its
@@ -64,18 +83,53 @@ a programme's outcome is decomposed into a team's initiative.
 
 - **Dashboard** — the board's initiatives at a glance.
 - **Timeline** — the same initiatives over their target dates.
-- **Flow** — lead time, cycle time and throughput for the board.
-- **Archive** — work that is done and filed away.
-- **Objectives** — objectives and key results, and the strategic initiatives that serve them.
-- **My work** — everything assigned to you, across boards.
+- **Flow** — on a team board, lead time, cycle time and throughput, their distributions, aging, a
+  service level expectation and a probabilistic forecast for the open work. A window (4 to 26 weeks,
+  or all history) and a cards-flow filter are part of the link. A programme or portfolio board has no
+  cards flow, so it offers no Flow view. The definitions and the reasoning are in
+  [Lean metrics](https://github.com/malcolmbastien/kanbantoolkit/blob/main/docs/metrics.md).
+- **Archive** — work that has left the boards. A card in a Done column is **archived**; anything
+  else is **discarded**, dropped without claiming it was finished. The archive keeps that one fact,
+  not the column the work sat in, and either item can be restored.
 
 None of these is a second copy: they read the same items, placements and edges.
 
+**My work** is not one of the board's tabs: it is under your name in the top right and opens as a
+right-hand drawer beside the board, because it is about the person rather than the board that
+happens to be open. The board stays in front; clicking a card replaces the drawer with that card's
+item panel on the same side.
+
+Objectives and key results are **not** a global view. They are created and managed from a
+**Portfolio** board, whose Strategy map carries them and the initiatives that serve them. The
+**Period** field names the period an objective joins and filters the cards; [Board types](Board-types)
+walks through periods, key results and mapping an initiative to an objective.
+
 ## Keeping a copy
 
-**Boards → Export** downloads the whole workspace as JSON; **Import…** replaces it with a file, after
+A **template** is a board design without its work: its cards flows, their names, columns and limits —
+never the initiatives flow, which is the standard shape the organisation reads. Making a board from
+a template brings every flow across.
+
+**Admin → Workspace data → Export** downloads the whole workspace as JSON; **Import…** replaces it with a file, after
 a confirmation. **Export CSV** on a board writes its cards as a table. On an instance the server holds
 the same workspace, and [backup](Backup) is the operator's copy of it.
+
+## What the server keeps, and what it does not
+
+On an instance the workspace is the account's, not one browser's. Two documents are saved to the
+server: the **design** — boards, flows, lanes and where every card sits — and the workspace's
+**words**: card types, board templates, objectives and key results, with the auto-archive rule. A
+type renamed on one machine is renamed on every machine; a template made on one is there at the next
+reload, and so is an objective made on a portfolio board.
+
+Which of those a person may change is a role, and it is checked list by list: an administrator for
+card types and the auto-archive rule, `template.manage` for templates, `objective.write` for
+objectives and key results. A change the server refuses is said in words beside the control that made
+it, and the edit stays in this browser — it is never reported as saved when it was not.
+
+**Saved filters** and **collapsed columns** stay on the device deliberately: a saved filter is one
+person's way of narrowing a board, and a collapsed column is where they left their screen. Neither is
+a fact about the workspace, so neither is written back to it.
 
 Accounts, invitations and roles belong to the instance: they are managed on its **Admin** screen.
 [Install](Install) and [configure](Configure) are how the application is run in the first place.
