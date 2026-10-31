@@ -21,9 +21,11 @@ finding.
 | --- | --- | --- |
 | **Blocked**, a full-width red band with the reason | A person marked the card stopped for something that is not another card. It is the loudest fact on the card. | **Unblock** in the card's panel, which records the change in its history. |
 | **N blocked**, a red pill on an initiative card | N cards below are explicitly blocked and still open. On a programme or portfolio board the same count is amber and says **N blocked below**, so a blockage several levels down does not shout at a reader who cannot act on it. | The cards below are unblocked or finished. |
-| **N depend on it**, an amber shield | N unresolved items depend on this one; if it slips, they are blocked. | The dependents finish, or the links are removed. |
+| **N depend on it**, an amber shield | N unresolved items depend on this one; if it slips, they are blocked. It is not shown once this item is done — the dependency is satisfied. | The dependents finish, or the links are removed. |
 | **Waiting on**, one or more named chips | The card is waiting on work **outside this board** — the boundary workflow. Each chip names it and takes you to the other end. | The external work reaches Done, or the boundary link is removed. |
-| **Nd in lane**, a grey clock | The card has been in its current lane for at least 7 days. It is an age cue for any card, including one in Backlog; it is not the same as **Stale** (see below), which only counts committed work. | The card moves to another lane. |
+| **Nd in lane**, a grey clock | The card has been in its current committed lane (Not Started or In Progress) for at least 7 days. Backlog is uncommitted inventory and rests; Done is finished, so neither is aged. It is not the same as **Stale** (see below), which only counts committed work. | The card moves to another lane. |
+
+A Done card keeps its history but not its warnings: a finished item has no action left, so the age cue, a blocked band, a dependents shield and a boundary chip are not drawn on its face. The same applies to a completed initiative's health flags and warnings.
 
 A card's own dependency on another card is a derived state, not a badge on its face: it is read in
 the card's **Dependencies** section and it clears when the card it waits on reaches Done. An
@@ -82,8 +84,8 @@ The strategy map and the objectives view add warnings about coverage, not flow:
 
 | What you see | What it means | What clears it |
 | --- | --- | --- |
-| **No strategic initiative serves this OKR**, an amber line on an objective card | The objective has no work mapped to it. It has no completeness figure either, because there is no work to read. | Map a strategic initiative to the objective. |
-| **N gaps** in amber in the strategy map's header | The number of objectives with nothing serving them plus strategic initiatives serving no objective. | Either gap is closed. |
+| **No initiative is mapped to this objective**, an amber line on an objective card | The objective has no work mapped to it. It has no completeness figure either, because there is no work to read. | Map a top-level initiative to the objective. |
+| **N gaps** in amber in the strategy map's header | The number of objectives with nothing serving them plus top-level initiatives in the portfolio's remit serving no objective. | Either gap is closed. |
 | **No objective yet**, an amber group on the strategy map | Strategic initiatives on the portfolio that no objective carries. They are shown as a flow of their own, waiting to be mapped. | Map each to an objective. |
 | **over the commitment limit**, a red badge in the objectives header | The period holds more than five objectives. The limit is a commitment, not a capacity: the view warns, it does not block. | Move an objective to another period or remove one. |
 
@@ -107,8 +109,6 @@ load a column carries.
   badges of their own.
 - A finished item's **archived** or **discarded** outcome is a fact about where it went, not a
   warning.
-- An objective's **score** is a person's grade at the end of a period; it is not derived and never
-  raises a signal.
 
 ## Related
 
